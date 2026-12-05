@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Dani Kraus, data analyst with a background in economics, trading analytics and business intelligence.">
+  <title>Dani Kraus | Data Analytics &amp; Economics</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11121a;
+      --surface: #191a26;
+      --ink: #f3f0f6;
+      --muted: #b8b4c8;
+      --accent: #c6a7ff;
+      --line: #37354b;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --wrap: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--bg);
+    }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    a:hover { color: var(--accent); }
+    .wrap { width: min(var(--wrap), calc(100% - 80px)); margin-inline: auto; }
+    .skip { position: absolute; inset: 12px auto auto 12px; z-index: 5; transform: translateY(-160%); padding: 10px 16px; background: var(--bg); }
+    .skip:focus { transform: none; }
+    .site-header { position: sticky; top: 0; z-index: 3; background: #11121af2; border-bottom: 1px solid var(--line); }
+    .site-header .wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .wordmark { font: 700 1.23rem var(--mono); color: var(--accent); letter-spacing: -.07em; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 3vw, 36px); }
+    nav a { font: .75rem var(--mono); padding: 8px 0; color: var(--muted); text-decoration: none; }
+    section { scroll-margin-top: 92px; }
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 82% 43%, #251d3ccc, transparent 53%),
+        linear-gradient(#ffffff07 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+      background-size: auto, 48px 48px, 48px 48px;
+    }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); align-items: center; gap: 40px; min-height: 580px; padding-block: 84px; }
+    .eyebrow { margin: 0 0 13px; font: 700 .75rem/1.5 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .14em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 22px; font-size: clamp(3.8rem, 9.3vw, 8rem); font-weight: 830; letter-spacing: -.085em; line-height: .86; text-transform: uppercase; }
+    h1 span { display: block; color: var(--accent); }
+    .lede { max-width: 36ch; margin-bottom: 26px; color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.22rem); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1px solid #605674; border-radius: 5px; font: 700 .78rem var(--mono); text-decoration: none; }
+    .button:hover { background: #2e2640; border-color: var(--accent); }
+    .button.primary { color: #15101f; border-color: var(--accent); background: var(--accent); }
+    .button.primary:hover { background: #e1ccff; }
+    .graphic { aspect-ratio: 1; width: 100%; max-width: 365px; justify-self: end; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid #59486f; border-radius: 14px; background: repeating-linear-gradient(0deg, #c6a7ff0b 0 1px, transparent 1px 34px), repeating-linear-gradient(90deg, #c6a7ff0b 0 1px, transparent 1px 34px), #171522; }
+    .graphic::before, .graphic::after { content: ""; position: absolute; border: 1px solid #9278b85c; width: 76%; aspect-ratio: 1; border-radius: 50%; }
+    .graphic::after { width: 56%; border-style: dashed; }
+    .bars { height: 64%; width: 70%; display: flex; align-items: end; gap: 7%; padding: 0 8%; border-bottom: 1px solid #b99bea92; z-index: 1; }
+    .bars i { flex: 1; height: var(--bar); background: linear-gradient(#cfb5ff, #8265bb60); border-radius: 4px 4px 0 0; box-shadow: 0 0 24px #bc94ff26; }
+    .band { padding-block: clamp(54px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+    .split { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 5vw, 85px); }
+    h2 { font-size: clamp(2rem, 4.65vw, 3.4rem); letter-spacing: -.06em; line-height: 1.05; margin-bottom: 19px; }
+    h3 { font-size: clamp(1.13rem, 2.6vw, 1.52rem); letter-spacing: -.025em; line-height: 1.22; margin-bottom: 10px; }
+    .copy { color: var(--muted); max-width: 63ch; }
+    .copy:last-child { margin-bottom: 0; }
+    .role { padding: 0 0 0 22px; border-left: 2px solid #9273c8; }
+    .period { color: var(--accent); margin-bottom: 8px; font: .8rem/1.5 var(--mono); }
+    .role ul { margin-bottom: 0; padding-left: 18px; }
+    .role li + li { margin-top: 6px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { display: flex; flex-direction: column; align-items: start; gap: 13px; min-width: 0; padding: clamp(17px, 2.5vw, 27px); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid #8f73c6; border-radius: 7px; }
+    .card h3, .card p { margin-bottom: 0; }
+    .card .tags { margin-top: auto; }
+    .project-link { font: .81rem var(--mono); color: var(--accent); }
+    .tags { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+    .tags li { border: 1px solid #4c4361; background: #252034; border-radius: 4px; padding: 5px 9px; font: .75rem/1.35 var(--mono); color: #e3d8f8; }
+    .skill-groups { display: grid; gap: 20px; }
+    .skill-groups h3 { font: 700 .8rem/1.4 var(--mono); color: var(--muted); }
+    .contact { background: radial-gradient(ellipse at 20% 100%, #251d3c, transparent 64%); }
+    footer { color: var(--muted); padding-block: 21px; font: .77rem/1.5 var(--mono); }
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 44px); }
+      .hero .wrap { min-height: 510px; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 18px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 36px); }
+      .site-header .wrap { min-height: 62px; }
+      nav { align-items: center; column-gap: 12px; }
+      nav a { font-size: .7rem; }
+      .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-block: 52px 42px; gap: 34px; }
+      .graphic { aspect-ratio: 2.35; max-width: none; }
+      .graphic::before { width: 59%; }
+      .graphic::after { width: 45%; }
+      .bars { width: 52%; }
+      .split, .cards { grid-template-columns: 1fr; }
+      .split { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#top" aria-label="Dani Kraus, top of page">DK<span aria-hidden="true">.</span></a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Data analysis &amp; applied economics</p>
+          <h1 id="name">Dani <span>Kraus</span></h1>
+          <p class="lede">I analyze financial and operational data, build dashboards, and automate recurring reports.</p>
+          <div class="links">
+            <a class="button primary" href="#projects">View projects <span aria-hidden="true">&nbsp;↓</span></a>
+            <a class="button" href="https://github.com/danikraus">GitHub</a>
+            <a class="button" href="https://www.linkedin.com/in/danikraus/">LinkedIn</a>
+          </div>
+        </div>
+        <div class="graphic" aria-hidden="true">
+          <div class="bars"><i style="--bar:32%"></i><i style="--bar:48%"></i><i style="--bar:43%"></i><i style="--bar:67%"></i><i style="--bar:86%"></i></div>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="about">
+      <div class="wrap split">
+        <h2>About</h2>
+        <p class="copy">My background combines economics, applied data science and trading analytics. At Barak Capital, I investigated unusual trading activity and built reports and dashboards for the trading team. My academic projects span housing market research, football analytics and fraud detection.</p>
+      </div>
+    </section>
+    <section class="band" id="experience">
+      <div class="wrap split">
+        <h2>Experience</h2>
+        <article class="role">
+          <p class="period">2025–2026 · Barak Capital</p>
+          <h3>Algorithmic Trading Analyst</h3>
+          <ul class="copy">
+            <li>Analyzed trading data from internal systems, identified unusual patterns and reviewed findings with the trading team.</li>
+            <li>Prepared financial and operational reports in Excel.</li>
+            <li>Built dashboards and automated recurring tasks using SQL, Python and Power BI alongside internal trading systems.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section class="band" id="projects">
+      <div class="wrap">
+        <h2>Selected projects</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Football Analytics Assistant</h3>
+            <p class="copy">A tool for asking questions about Premier League player statistics. It turns questions into SQLite queries and retrieves glossary context to explain the results.</p>
+            <ul class="tags" aria-label="Tools"><li>Python</li><li>SQLite</li><li>Text-to-SQL</li><li>RAG</li><li>Gradio</li></ul>
+          </article>
+          <article class="card">
+            <h3>Housing Prices and Protected Rooms</h3>
+            <p class="copy">An economics seminar project on how the relationship between protected rooms and price per square meter differed before and after October 7. The analysis controlled for apartment size and age and compared results across regions.</p>
+            <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>pandas</li><li>statsmodels</li><li>Regression</li></ul>
+          </article>
+          <article class="card">
+            <h3>Fraud Detection</h3>
+            <p class="copy">An EconML course notebook that evaluates fraud detection models on the BAF dataset using precision, recall, F1 and ROC-AUC.</p>
+            <ul class="tags" aria-label="Tools and methods"><li>Jupyter</li><li>Model evaluation</li></ul>
+            <a class="project-link" href="https://github.com/danikraus/Fraud_Detection">View fraud detection notebook on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="skills">
+      <div class="wrap split">
+        <h2>Skills</h2>
+        <div class="skill-groups">
+          <section aria-labelledby="analysis-skills">
+            <h3 id="analysis-skills">Data and statistical analysis</h3>
+            <ul class="tags"><li>SQL</li><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Excel</li></ul>
+          </section>
+          <section aria-labelledby="bi-skills">
+            <h3 id="bi-skills">Business intelligence</h3>
+            <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Tableau</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="education">
+      <div class="wrap split">
+        <h2>Education</h2>
+        <article class="role">
+          <p class="period">2023–2026</p>
+          <h3>B.A. in Economics and Management</h3>
+          <p class="copy">Applied Data Science track<br>The Academic College of Tel Aviv–Yaffo</p>
+        </article>
+      </div>
+    </section>
+    <section class="band contact" id="contact">
+      <div class="wrap split">
+        <h2>Get in touch</h2>
+        <div>
+          <p class="copy">I’m interested in roles in data and business analysis, BI, financial planning and applied economics.</p>
+          <div class="links">
+            <a class="button primary" href="https://www.linkedin.com/in/danikraus/">Connect on LinkedIn</a>
+            <a class="button" href="https://github.com/danikraus">Explore my GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Dani Kraus</div></footer>
+</body>
+</html>
