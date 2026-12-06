@@ -18,111 +18,129 @@
   <title>Dani Kraus | Data Analytics &amp; Economics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..900&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&amp;family=Syne:wght@600..800&amp;display=swap">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #11121a;
-      --surface: #191a26;
-      --ink: #f3f0f6;
-      --muted: #b8b4c8;
-      --accent: #c6a7ff;
-      --line: #37354b;
+      --bg: #101116;
+      --surface: #171822;
+      --line: #2c2c3b;
+      --ink: #f3f1f8;
+      --muted: #b4b3c2;
+      --accent: #ad92ff;
+      --strong: #a383ff;
       --font: "DM Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      --display: Syne, "DM Sans", system-ui, sans-serif;
       --wrap: 1120px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--font);
-      color: var(--ink);
-      line-height: 1.6;
-      background: var(--bg);
-    }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--font); }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
     a:hover { color: var(--accent); }
-    .wrap { width: min(var(--wrap), calc(100% - 80px)); margin-inline: auto; }
-    .skip { position: absolute; inset: 12px auto auto 12px; z-index: 5; transform: translateY(-160%); padding: 10px 16px; background: var(--bg); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(var(--wrap), calc(100% - 2 * clamp(20px, 6vw, 84px))); margin-inline: auto; }
+    .skip { position: absolute; inset: 12px auto auto 12px; z-index: 5; transform: translateY(-160%); padding: 8px 16px; background: var(--surface); }
     .skip:focus { transform: none; }
-    .site-header { position: sticky; top: 0; z-index: 3; background: #11121af2; border-bottom: 1px solid var(--line); }
-    .site-header .wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .wordmark { font: 800 1.25rem/1.2 var(--font); color: var(--accent); letter-spacing: -.07em; text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 3vw, 36px); }
-    nav a { font: 600 .86rem/1.4 var(--font); padding: 8px 0; color: var(--muted); text-decoration: none; }
-    section { scroll-margin-top: 92px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [id] { scroll-margin-top: 88px; }
+
+    .site-header { position: sticky; top: 0; z-index: 3; background: #101116ed; border-bottom: 1px solid #2c2c3ba6; backdrop-filter: blur(15px); }
+    .site-header .wrap { display: flex; min-height: 69px; align-items: center; justify-content: space-between; gap: 16px 28px; }
+    .wordmark { color: var(--accent); font: 800 1.52rem/1 var(--display); letter-spacing: -.06em; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px clamp(14px, 3vw, 36px); }
+    nav a { padding-block: 7px; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; text-decoration: none; }
+
     .hero {
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: calc(100svh - 70px);
+      padding-block: clamp(100px, 15vh, 190px) clamp(116px, 17vh, 205px);
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(ellipse at 82% 43%, #251d3ccc, transparent 53%),
-        linear-gradient(#ffffff07 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff07 1px, transparent 1px);
-      background-size: auto, 48px 48px, 48px 48px;
+        radial-gradient(ellipse at 76% 45%, #7d60c717, transparent 56%),
+        repeating-linear-gradient(90deg, transparent 0 95px, #9b87c709 95px 96px);
     }
-    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); align-items: center; gap: 40px; min-height: 580px; padding-block: 84px; }
-    .eyebrow { margin: 0 0 13px; font: 700 .8rem/1.5 var(--font); color: var(--accent); text-transform: uppercase; letter-spacing: .1em; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 22px; font-size: clamp(3.8rem, 9.3vw, 8rem); font-weight: 830; letter-spacing: -.085em; line-height: .86; text-transform: uppercase; }
-    .hero-surname { display: block; color: var(--accent); }
+    .eyebrow { margin-bottom: clamp(20px, 3vw, 37px); color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font: 800 clamp(3.1rem, 13.2vw, 10rem)/.86 var(--display); letter-spacing: -.035em; text-transform: uppercase; }
+    .hero-surname { display: block; margin-top: .05em; color: var(--strong); }
+    .hero-role { min-height: 1.8em; margin-block: 32px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.25rem); }
+    .hero-role .typing::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: .95em;
+      margin-left: 4px;
+      background: var(--accent);
+      vertical-align: -.07em;
+    }
+    .hero-more { position: absolute; inset: auto 0 28px; }
+    .hero-more a { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
+    .hero-more a::before { width: 30px; height: 1px; background: var(--strong); content: ""; }
+    .hero-more a:hover { color: var(--accent); }
+
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 20px; border: 1px solid #454256; border-radius: 4px; font-size: .9rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+    .button:hover { border-color: var(--accent); background: #211c30; }
+    .button.primary { border-color: var(--strong); background: var(--strong); color: #120e20; }
+    .button.primary:hover { border-color: #ccb9ff; background: #ccb9ff; }
+
+    .band { padding-block: clamp(58px, 9vw, 116px); }
+    .section-heading { display: flex; align-items: center; gap: 22px; margin-bottom: clamp(26px, 5vw, 56px); }
+    .section-heading::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+    h2 { font: 800 clamp(2rem, 4.8vw, 3.45rem)/1.06 var(--display); letter-spacing: -.038em; }
+    h3 { font: 700 clamp(1.17rem, 2.5vw, 1.6rem)/1.22 var(--display); letter-spacing: -.018em; }
+    .copy { max-width: 66ch; color: var(--muted); }
+    .copy + .copy { margin-top: 14px; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px clamp(30px, 8vw, 100px); align-items: start; }
+    .focus-list { display: grid; gap: 10px; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--line); list-style: none; }
+    .focus-list li { font-size: .95rem; font-weight: 700; }
+
+    .timeline-item { position: relative; padding-left: 26px; border-left: 1px solid var(--line); }
+    .timeline-item::before { position: absolute; top: .53em; left: -5px; width: 9px; height: 9px; border: 2px solid var(--strong); border-radius: 50%; background: var(--bg); content: ""; }
+    .period { margin-bottom: 8px; color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .085em; }
+    .position { margin-top: 6px; color: var(--muted); font-weight: 600; }
+    .timeline-item ul { display: grid; gap: 7px; margin-block: 14px 0; padding-left: 18px; }
+    .timeline-item li::marker { color: var(--accent); }
+
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { display: flex; flex-direction: column; align-items: start; gap: 16px; min-width: 0; min-height: 218px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+    .card:hover, .card:focus-within { border-color: #655286; }
+    .project-link { margin-top: auto; color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .project-link:hover { color: #d0bfff; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 3px 9px; border-radius: 3px; background: #262437; color: #e0d9f3; font-size: .8rem; font-weight: 600; }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .skill-groups h3 { margin-bottom: 12px; font: 750 .87rem/1.4 var(--font); letter-spacing: .07em; text-transform: uppercase; }
+
+    .contact { padding-block: clamp(84px, 13vw, 150px); text-align: center; background: radial-gradient(ellipse at 50% 100%, #251c3a73, transparent 66%); }
+    .contact h2 { font-size: clamp(2.75rem, 7.5vw, 6.1rem); }
+    .contact .copy { max-width: 54ch; margin: 22px auto 34px; }
+    .contact .links { justify-content: center; }
+    .contact .primary { overflow-wrap: anywhere; }
+    footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+
     @media (prefers-reduced-motion: no-preference) {
       .hero-letter {
         animation: hero-letter-in 145ms ease-out backwards;
         animation-delay: calc(100ms + 68ms * var(--letter));
       }
     }
-    @keyframes hero-letter-in {
-      from { opacity: 0; }
-    }
-    .lede { max-width: 36ch; margin-bottom: 26px; color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.22rem); }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .button { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1px solid #605674; border-radius: 5px; font: 700 .88rem/1.4 var(--font); text-decoration: none; }
-    .button:hover { background: #2e2640; border-color: var(--accent); }
-    .button.primary { color: #15101f; border-color: var(--accent); background: var(--accent); }
-    .button.primary:hover { background: #e1ccff; }
-    .graphic { aspect-ratio: 1; width: 100%; max-width: 365px; justify-self: end; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid #59486f; border-radius: 14px; background: repeating-linear-gradient(0deg, #c6a7ff0b 0 1px, transparent 1px 34px), repeating-linear-gradient(90deg, #c6a7ff0b 0 1px, transparent 1px 34px), #171522; }
-    .graphic::before, .graphic::after { content: ""; position: absolute; border: 1px solid #9278b85c; width: 76%; aspect-ratio: 1; border-radius: 50%; }
-    .graphic::after { width: 56%; border-style: dashed; }
-    .bars { height: 64%; width: 70%; display: flex; align-items: end; gap: 7%; padding: 0 8%; border-bottom: 1px solid #b99bea92; z-index: 1; }
-    .bars i { flex: 1; height: var(--bar); background: linear-gradient(#cfb5ff, #8265bb60); border-radius: 4px 4px 0 0; box-shadow: 0 0 24px #bc94ff26; }
-    .band { padding-block: clamp(54px, 8vw, 96px); border-bottom: 1px solid var(--line); }
-    .split { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 5vw, 85px); }
-    h2 { font-size: clamp(2rem, 4.65vw, 3.4rem); letter-spacing: -.06em; line-height: 1.05; margin-bottom: 19px; }
-    h3 { font-size: clamp(1.13rem, 2.6vw, 1.52rem); letter-spacing: -.025em; line-height: 1.22; margin-bottom: 10px; }
-    .copy { color: var(--muted); max-width: 63ch; }
-    .copy:last-child { margin-bottom: 0; }
-    .role { padding: 0 0 0 22px; border-left: 2px solid #9273c8; }
-    .period { color: var(--accent); margin-bottom: 8px; font: 600 .88rem/1.5 var(--font); }
-    .role ul { margin-bottom: 0; padding-left: 18px; }
-    .role li + li { margin-top: 6px; }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { display: flex; flex-direction: column; align-items: start; gap: 13px; min-width: 0; padding: clamp(17px, 2.5vw, 27px); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid #8f73c6; border-radius: 7px; }
-    .card h3, .card p { margin-bottom: 0; }
-    .card .tags { margin-top: auto; }
-    .project-link { font: 600 .88rem/1.4 var(--font); color: var(--accent); }
-    .tags { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
-    .tags li { border: 1px solid #4c4361; background: #252034; border-radius: 4px; padding: 5px 9px; font: 600 .78rem/1.35 var(--font); color: #e3d8f8; }
-    .skill-groups { display: grid; gap: 20px; }
-    .skill-groups h3 { font: 700 .9rem/1.4 var(--font); color: var(--muted); }
-    .contact { background: radial-gradient(ellipse at 20% 100%, #251d3c, transparent 64%); }
-    footer { color: var(--muted); padding-block: 21px; font: 500 .88rem/1.5 var(--font); }
-    @media (max-width: 800px) {
-      .wrap { width: calc(100% - 44px); }
-      .hero .wrap { min-height: 510px; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 18px; }
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: calc(100% - 36px); }
-      .site-header .wrap { min-height: 62px; }
-      nav { align-items: center; column-gap: 12px; }
-      nav a { font-size: .76rem; }
-      .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-block: 52px 42px; gap: 34px; }
-      .graphic { aspect-ratio: 2.35; max-width: none; }
-      .graphic::before { width: 59%; }
-      .graphic::after { width: 45%; }
-      .bars { width: 52%; }
-      .split, .cards { grid-template-columns: 1fr; }
-      .split { gap: 8px; }
+    @keyframes hero-letter-in { from { opacity: 0; } }
+
+    @media (max-width: 680px) {
+      [id] { scroll-margin-top: 108px; }
+      .site-header .wrap { gap: 10px 16px; min-height: 88px; }
+      nav { display: grid; grid-template-columns: repeat(3, auto); gap: 1px 12px; }
+      nav a { font-size: .63rem; letter-spacing: .07em; }
+      .hero { min-height: calc(100svh - 89px); padding-block: 74px 92px; }
+      .hero-role { margin-block: 23px; }
+      .eyebrow { letter-spacing: .09em; }
+      .about-grid, .cards, .skill-groups { grid-template-columns: 1fr; }
+      .button { padding-inline: 13px; }
+      .focus-list { padding-left: 15px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -133,121 +151,177 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="#top" aria-label="Dani Kraus, top of page">DK<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="#top" aria-label="Dani Kraus, top of page">DK</a>
       <nav aria-label="Primary">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
+
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <div class="wrap">
-        <div>
-          <p class="eyebrow">Data analysis &amp; applied economics</p>
-          <h1 id="name" aria-label="Dani Kraus">
-            <span class="hero-letter" style="--letter: 0">D</span><span class="hero-letter" style="--letter: 1">a</span><span class="hero-letter" style="--letter: 2">n</span><span class="hero-letter" style="--letter: 3">i</span>
-            <span class="hero-surname"><span class="hero-letter" style="--letter: 4">K</span><span class="hero-letter" style="--letter: 5">r</span><span class="hero-letter" style="--letter: 6">a</span><span class="hero-letter" style="--letter: 7">u</span><span class="hero-letter" style="--letter: 8">s</span></span>
-          </h1>
-          <p class="lede">I analyze financial and operational data, build dashboards, and automate recurring reports.</p>
-          <div class="links">
-            <a class="button primary" href="#projects">View projects <span aria-hidden="true">&nbsp;↓</span></a>
-            <a class="button" href="https://github.com/danikraus">GitHub</a>
-            <a class="button" href="https://www.linkedin.com/in/danikraus/">LinkedIn</a>
+        <p class="eyebrow">Data analytics · Business intelligence · Applied economics</p>
+        <h1 id="name" aria-label="Dani Kraus">
+          <span class="hero-letter" style="--letter: 0">D</span><span class="hero-letter" style="--letter: 1">a</span><span class="hero-letter" style="--letter: 2">n</span><span class="hero-letter" style="--letter: 3">i</span>
+          <span class="hero-surname"><span class="hero-letter" style="--letter: 4">K</span><span class="hero-letter" style="--letter: 5">r</span><span class="hero-letter" style="--letter: 6">a</span><span class="hero-letter" style="--letter: 7">u</span><span class="hero-letter" style="--letter: 8">s</span></span>
+        </h1>
+        <p class="hero-role">
+          <span class="sr-only">Data analyst focused on trading analytics and financial reporting.</span>
+          <span data-typed-role aria-hidden="true">Data analyst.</span>
+        </p>
+        <div class="links">
+          <a class="button primary" href="https://github.com/danikraus">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/danikraus/">LinkedIn</a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="wrap hero-more"><a href="#projects">View projects <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="band" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="about-title">About</h2></div>
+        <div class="about-grid">
+          <div>
+            <p class="copy">My background combines economics, applied data science and trading analytics. At Barak Capital, I investigated unusual trading activity and built reports and dashboards for the trading team.</p>
+            <p class="copy">My projects apply data analysis to housing prices, football statistics, fraud detection and customer churn.</p>
           </div>
-        </div>
-        <div class="graphic" aria-hidden="true">
-          <div class="bars"><i style="--bar:32%"></i><i style="--bar:48%"></i><i style="--bar:43%"></i><i style="--bar:67%"></i><i style="--bar:86%"></i></div>
+          <ul class="focus-list" aria-label="Areas of focus">
+            <li>Financial and operational reporting</li>
+            <li>Dashboards and business intelligence</li>
+            <li>Statistical analysis and automation</li>
+          </ul>
         </div>
       </div>
     </section>
-    <section class="band" id="about">
-      <div class="wrap split">
-        <h2>About</h2>
-        <p class="copy">My background combines economics, applied data science and trading analytics. At Barak Capital, I investigated unusual trading activity and built reports and dashboards for the trading team. My academic projects span housing market research, football analytics and fraud detection.</p>
-      </div>
-    </section>
-    <section class="band" id="experience">
-      <div class="wrap split">
-        <h2>Experience</h2>
-        <article class="role">
-          <p class="period">2025–2026 · Barak Capital</p>
-          <h3>Algorithmic Trading Analyst</h3>
+
+    <section class="band" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
+        <article class="timeline-item">
+          <p class="period">2025–2026</p>
+          <h3>Barak Capital</h3>
+          <p class="position">Algorithmic Trading Analyst</p>
           <ul class="copy">
-            <li>Analyzed trading data from internal systems, identified unusual patterns and reviewed findings with the trading team.</li>
-            <li>Prepared financial and operational reports in Excel.</li>
+            <li>Analyzed trading data from internal systems to identify unusual activity, reviewed findings with the trading team and prepared financial and operational reports in Excel.</li>
             <li>Built dashboards and automated recurring tasks using SQL, Python and Power BI alongside internal trading systems.</li>
+            <li>Used AI tools to develop and refine trading strategies and surface insights from trading data.</li>
           </ul>
         </article>
       </div>
     </section>
-    <section class="band" id="projects">
+
+    <section class="band" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
-        <h2>Selected projects</h2>
+        <div class="section-heading"><h2 id="projects-title">Selected projects</h2></div>
         <div class="cards">
           <article class="card">
+            <h3>Fraud Detection</h3>
+            <p class="copy">Evaluated fraud detection models on the BAF dataset using precision, recall, F1 and ROC-AUC.</p>
+            <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>Jupyter</li><li>Model evaluation</li></ul>
+            <a class="project-link" href="https://github.com/danikraus/Fraud_Detection">View fraud detection on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card">
+            <h3>Customer Churn Modeling</h3>
+            <p class="copy">Modeled customer churn and compared resampling approaches for imbalanced data.</p>
+            <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>SMOTE</li><li>Random forest</li></ul>
+            <a class="project-link" href="https://github.com/danikraus/churn-clients">View churn modeling on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card">
             <h3>Football Analytics Assistant</h3>
-            <p class="copy">A tool for asking questions about Premier League player statistics. It turns questions into SQLite queries and retrieves glossary context to explain the results.</p>
-            <ul class="tags" aria-label="Tools"><li>Python</li><li>SQLite</li><li>Text-to-SQL</li><li>RAG</li><li>Gradio</li></ul>
+            <p class="copy">Answers questions about Premier League player statistics by querying SQLite and using a glossary to explain results.</p>
+            <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>SQLite</li><li>Text-to-SQL</li><li>RAG</li><li>Gradio</li></ul>
           </article>
           <article class="card">
             <h3>Housing Prices and Protected Rooms</h3>
-            <p class="copy">An economics seminar project on how the relationship between protected rooms and price per square meter differed before and after October 7. The analysis controlled for apartment size and age and compared results across regions.</p>
+            <p class="copy">Studied how the relationship between protected rooms and apartment prices changed after October 7, accounting for apartment size and age.</p>
             <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>pandas</li><li>statsmodels</li><li>Regression</li></ul>
-          </article>
-          <article class="card">
-            <h3>Fraud Detection</h3>
-            <p class="copy">An EconML course notebook that evaluates fraud detection models on the BAF dataset using precision, recall, F1 and ROC-AUC.</p>
-            <ul class="tags" aria-label="Tools and methods"><li>Jupyter</li><li>Model evaluation</li></ul>
-            <a class="project-link" href="https://github.com/danikraus/Fraud_Detection">View fraud detection notebook on GitHub <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
     </section>
-    <section class="band" id="skills">
-      <div class="wrap split">
-        <h2>Skills</h2>
+
+    <section class="band" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="skills-title">Skills</h2></div>
         <div class="skill-groups">
           <section aria-labelledby="analysis-skills">
-            <h3 id="analysis-skills">Data and statistical analysis</h3>
+            <h3 id="analysis-skills">Data analysis</h3>
             <ul class="tags"><li>SQL</li><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Excel</li></ul>
           </section>
           <section aria-labelledby="bi-skills">
             <h3 id="bi-skills">Business intelligence</h3>
             <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Tableau</li></ul>
           </section>
+          <section aria-labelledby="ai-skills">
+            <h3 id="ai-skills">AI tools</h3>
+            <ul class="tags"><li>Codex</li><li>Claude Code</li></ul>
+          </section>
         </div>
       </div>
     </section>
-    <section class="band" id="education">
-      <div class="wrap split">
-        <h2>Education</h2>
-        <article class="role">
+
+    <section class="band" id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="education-title">Education</h2></div>
+        <article class="timeline-item">
           <p class="period">2023–2026</p>
-          <h3>B.A. in Economics and Management</h3>
-          <p class="copy">Applied Data Science track<br>The Academic College of Tel Aviv–Yaffo</p>
+          <h3>The Academic College of Tel Aviv–Yaffo</h3>
+          <p class="position">B.A. in Economics and Management · Applied Data Science track</p>
         </article>
       </div>
     </section>
-    <section class="band contact" id="contact">
-      <div class="wrap split">
-        <h2>Get in touch</h2>
-        <div>
-          <p class="copy">I’m interested in roles in data and business analysis, BI, financial planning and applied economics.</p>
-          <div class="links">
-            <a class="button" href="mailto:dani85741@gmail.com">dani85741@gmail.com</a>
-            <a class="button primary" href="https://www.linkedin.com/in/danikraus/">Connect on LinkedIn</a>
-            <a class="button" href="https://github.com/danikraus">Explore my GitHub</a>
-          </div>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Get in touch.</h2>
+        <p class="copy">I’m interested in opportunities in data and business analysis, business intelligence, financial planning and economics.</p>
+        <div class="links">
+          <a class="button primary" href="mailto:dani85741@gmail.com">dani85741@gmail.com</a>
+          <a class="button" href="https://github.com/danikraus">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/danikraus/">LinkedIn</a>
         </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">Dani Kraus</div>
-  </footer>
+
+  <footer><div class="wrap">Dani Kraus</div></footer>
+
+  <script>
+    const roleLine = document.querySelector('[data-typed-role]');
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const roles = ['Data analyst.', 'Business intelligence.', 'Applied economics.'];
+    const wait = (milliseconds) => new Promise(resolve => window.setTimeout(resolve, milliseconds));
+
+    async function typeRoles() {
+      roleLine.classList.add('typing');
+      try {
+        roleLine.textContent = '';
+        await wait(560);
+        for (const role of roles) {
+          roleLine.textContent = '';
+          for (const letter of role) {
+            if (!motion.matches) return;
+            roleLine.textContent += letter;
+            await wait(38);
+          }
+          await wait(650);
+        }
+      } finally {
+        roleLine.textContent = roles[0];
+        roleLine.classList.remove('typing');
+      }
+    }
+
+    if (motion.matches && (!location.hash || location.hash === '#top')) {
+      typeRoles();
+    }
+  </script>
 </body>
 </html>
